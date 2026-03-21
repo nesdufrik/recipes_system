@@ -10,6 +10,17 @@
 	"pnpm": {
 		"overrides": {
 			"esbuild": "0.27.3"
+		},
+		"supportedArchitectures": {
+			"os": [
+				"current",
+				"linux"
+			],
+			"cpu": [
+				"current",
+				"x64",
+				"arm64"
+			]
 		}
 	}
 }
