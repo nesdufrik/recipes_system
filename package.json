@@ -6,5 +6,10 @@
 		"build": "pnpm -r build",
 		"start:backend": "pnpm --filter @recipes/backend start",
 		"start:frontend": "pnpm --filter @recipes/frontend preview"
+	},
+	"pnpm": {
+		"overrides": {
+			"esbuild": "0.27.3"
+		}
 	}
 }
