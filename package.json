@@ -1,8 +1,10 @@
 {
-  "name": "recipes-system-monorepo",
-  "private": true,
-  "scripts": {
-    "dev": "pnpm -r --parallel dev",
-    "build": "pnpm -r build"
-  }
+	"name": "recipes-system-monorepo",
+	"private": true,
+	"scripts": {
+		"dev": "pnpm -r --parallel dev",
+		"build": "pnpm -r build",
+		"start:backend": "pnpm --filter @recipes/backend start",
+		"start:frontend": "pnpm --filter @recipes/frontend preview"
+	}
 }

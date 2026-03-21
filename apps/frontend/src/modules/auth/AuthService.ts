@@ -47,6 +47,7 @@ export class AuthService {
 
 	static async getUser() {
 		const { data, error } = await authClient.getSession()
+		if (error) throw error
 		return data?.user || null
 	}
 
