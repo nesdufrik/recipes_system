@@ -432,7 +432,7 @@ const isCostingOpen = ref(true)
 			</div>
 		</div>
 
-		<form @submit="onSubmit" id="recipe-form" @keydown.enter.prevent>
+		<form @submit="onSubmit" id="recipe-form" @keydown.enter="(e: KeyboardEvent) => { if ((e.target as HTMLElement).tagName !== 'TEXTAREA') e.preventDefault() }">
 			<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
 				<!-- Columna Izquierda: Formulario Principal -->
 				<div class="xl:col-span-2 space-y-6">

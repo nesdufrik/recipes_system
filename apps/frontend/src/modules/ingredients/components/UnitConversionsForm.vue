@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { Plus, Trash2, Loader2 } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import { useForm } from 'vee-validate'
@@ -83,6 +83,9 @@ const onSubmit = handleSubmit(async (values) => {
 		toast.success('Unidad agregada exitosamente')
 		resetForm()
 		fetchConversions()
+		await nextTick()
+		const nameInput = document.querySelector('input[name="unit_name"]') as HTMLInputElement
+		if (nameInput) nameInput.focus()
 	} catch (error: any) {
 		toast.error('Error al agregar unidad: ' + error.message)
 	} finally {
@@ -115,7 +118,7 @@ const deleteConversion = async (id: string) => {
 						<FormLabel>Nombre de la medida</FormLabel>
 						<FormControl>
 							<Input
-								placeholder="Ej: 1 taza al ras, Cucharilla, Pizca"
+								placeholder="Ej: Taza al ras, Cucharilla, Pizca"
 								v-bind="componentField"
 							/>
 						</FormControl>
